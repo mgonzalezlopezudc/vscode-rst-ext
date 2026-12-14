@@ -1,0 +1,38 @@
+body {
+    max-width: 860px;
+    margin: auto;
+    padding: 1.5rem 6% 4rem;
+    font: 15px/1.6 var(--vscode-font-family);
+    overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 { line-height: 1.25; margin: 1.4em 0 .6em; font-weight: 600; }
+h1, h2 { border-bottom: 1px solid var(--vscode-panel-border); padding-bottom: .3em; }
+h1:first-child { margin-top: .3em; }
+img { max-width: 100%; height: auto; }
+pre, code, tt { font-family: var(--vscode-editor-font-family); font-size: .93em; }
+pre, code { background: var(--vscode-textCodeBlock-background); border-radius: 4px; }
+code { padding: .12em .3em; }
+pre { overflow: auto; padding: 1em; }
+pre code { padding: 0; font-size: inherit; }
+table { border-collapse: collapse; display: block; overflow: auto; }
+th, td { padding: .4em .8em; border: 1px solid var(--vscode-panel-border); }
+th { background: var(--vscode-textCodeBlock-background); }
+td p, th p { margin: 0; }
+blockquote, .admonition, .system-message {
+    margin: 1em 0; padding: .25em 1em;
+    border-left: 3px solid var(--vscode-textLink-foreground);
+    background: var(--vscode-textBlockQuote-background);
+}
+.warning, .system-message { border-color: var(--vscode-editorWarning-foreground); }
+.admonition-title, dt { font-weight: bold; }
+.headerlink { opacity: 0; padding-left: .25em; }
+:hover > .headerlink, .headerlink:focus { opacity: 1; }
+#status:not(.error) { position: fixed; bottom: 0; right: 0; background: var(--vscode-editor-background); color: var(--vscode-descriptionForeground); font-size: 12px; }
+#status:empty { display: none; }
+.error { color: var(--vscode-errorForeground); white-space: pre-wrap; }
+summary { color: var(--vscode-editorWarning-foreground); cursor: pointer; }
+details pre { white-space: pre-wrap; }
+pre.math, tt.math { font: inherit; background: none; padding: 0; white-space: normal; }
+.math .katex-display { overflow-x: auto; overflow-y: hidden; padding: .25em 0; }
+.math .eqno { float: right; }
+.math-error { text-decoration: underline dotted var(--vscode-editorWarning-foreground); }

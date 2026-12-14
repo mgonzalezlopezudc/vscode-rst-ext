@@ -1,0 +1,132 @@
+{
+  "name": "rst-live-preview",
+  "displayName": "RST Live Preview",
+  "description": "Preview reStructuredText as you type with Docutils or your Sphinx project.",
+  "publisher": "local-tools",
+  "version": "0.1.2",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "restructuredtext",
+        "aliases": [
+          "reStructuredText",
+          "rst"
+        ],
+        "extensions": [
+          ".rst",
+          ".rest"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "rstPreview.open",
+        "title": "Open Preview",
+        "category": "RST",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "rstPreview.side",
+        "title": "Open Preview to the Side",
+        "category": "RST",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "rstPreview.refresh",
+        "title": "Refresh Preview",
+        "category": "RST",
+        "icon": "$(refresh)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "rstPreview.open",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorTextFocus && (editorLangId == restructuredtext || resourceExtname == .rst || resourceExtname == .rest)"
+      },
+      {
+        "command": "rstPreview.side",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorTextFocus && (editorLangId == restructuredtext || resourceExtname == .rst || resourceExtname == .rest)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "rstPreview.side",
+          "when": "resourceLangId == restructuredtext || resourceExtname == .rst || resourceExtname == .rest",
+          "group": "navigation"
+        },
+        {
+          "command": "rstPreview.refresh",
+          "when": "activeWebviewPanelId == rstPreview",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "rstPreview.side",
+          "when": "resourceExtname == .rst || resourceExtname == .rest",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "RST Live Preview",
+      "properties": {
+        "rstPreview.renderer": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "docutils",
+            "sphinx"
+          ],
+          "default": "auto",
+          "description": "Auto uses Sphinx when conf.py is found in the workspace. Sphinx executes project Python code."
+        },
+        "rstPreview.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Python executable with Docutils and optionally Sphinx. Relative paths start at the workspace folder."
+        },
+        "rstPreview.sphinxSource": {
+          "type": "string",
+          "default": "",
+          "description": "Sphinx source directory containing conf.py, relative to the workspace folder or absolute."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "dompurify": "3.5.1",
+    "katex": "0.19.1"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "3.9.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mgonzalezlopezudc/vscode-rst-ext.git"
+  }
+}
